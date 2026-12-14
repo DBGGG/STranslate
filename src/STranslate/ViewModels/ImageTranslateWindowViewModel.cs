@@ -10,6 +10,7 @@ using STranslate.Plugin;
 using STranslate.Services;
 using STranslate.Views.Pages;
 using System.Collections.ObjectModel;
+using System.Collections.Concurrent;
 using System.Collections.Specialized;
 using System.ComponentModel;
 using System.IO;
@@ -34,6 +35,7 @@ public partial class ImageTranslateWindowViewModel : ObservableObject, IDisposab
         MainWindowViewModel mainWindowViewModel,
         OcrService ocrService,
         TranslateService translateService,
+        TextPreprocessingService textPreprocessingService,
         TtsService ttsService,
         Internationalization i18n,
         ISnackbar snackbar,
@@ -46,6 +48,7 @@ public partial class ImageTranslateWindowViewModel : ObservableObject, IDisposab
         _mainWindowViewModel = mainWindowViewModel;
         _ocrService = ocrService;
         _translateService = translateService;
+        _textPreprocessingService = textPreprocessingService;
         _ttsService = ttsService;
         _i18n = i18n;
         _snackbar = snackbar;
@@ -84,6 +87,7 @@ public partial class ImageTranslateWindowViewModel : ObservableObject, IDisposab
     private readonly MainWindowViewModel _mainWindowViewModel;
     private readonly OcrService _ocrService;
     private readonly TranslateService _translateService;
+    private readonly TextPreprocessingService _textPreprocessingService;
     private readonly TtsService _ttsService;
     private readonly Internationalization _i18n;
     private readonly ISnackbar _snackbar;
@@ -194,9 +198,17 @@ public partial class ImageTranslateWindowViewModel : ObservableObject, IDisposab
                 return;
             }
 
+            var tranSvc = _translateService.ImageTranslateService?.Plugin as ITranslatePlugin;
+            var translationPrompt = (tranSvc as ISharedPromptPlugin)?.PromptSelection.SelectedPrompt;
+            var preprocessingSettings = Settings.TextPreprocessing?.Clone();
+            var sourceLanguage = Settings.ImageTranslateSourceLang;
+            var targetLanguage = Settings.ImageTranslateTargetLang;
+            var detectOptions = new LangDetectOptions(
+                Settings.ImageTranslateLanguageDetector, Settings.ImageTranslateLocalDetectorRate,
+                Settings.ImageTranslateSourceLangIfAuto, Settings.ImageTranslateFirstLanguage, Settings.ImageTranslateSecondLanguage);
             var data = Utilities.ToBytes(bitmap, Settings.GetImageFormat());
             _lastOcrResult = await ocrSvc.RecognizeAsync(
-                new OcrRequest(data, Settings.ImageTranslateOcrLanguage, bitmap.Width, bitmap.Height),
+                new OcrRequest(data, Settings.ImageTranslateOcrLanguage, bitmap.Width, bitmap.Height) { Prompt = (ocrSvc as ISharedPromptPlugin)?.PromptSelection.SelectedPrompt },
                 cancellationToken);
             cancellationToken.ThrowIfCancellationRequested();
             Utilities.PrepareOcrResult(_lastOcrResult);
@@ -224,64 +236,74 @@ public partial class ImageTranslateWindowViewModel : ObservableObject, IDisposab
             // 生成分段后的标注图像（显示合并后的边框）
             _annotatedImage = ImageTranslateRenderer.GenerateAnnotatedImage(_lastOcrResult, _sourceImage);
 
-            if (_translateService.ImageTranslateService?.Plugin is not ITranslatePlugin tranSvc)
+            if (tranSvc is null)
             {
                 _snackbar.ShowWarning(_i18n.GetTranslation("NoTranslateService"));
                 return;
             }
 
             ProcessRingText = _i18n.GetTranslation("TranslatingText");
+            var failedBlocks = 0;
+            var translatedBlocks = new ConcurrentBag<OcrLayoutBlock>();
+            var preprocessingErrors = new ConcurrentDictionary<(string RuleId, string ErrorKind), TextPreprocessingException>();
 
             await Parallel.ForEachAsync(layoutBlocks, cancellationToken, async (block, cancellationToken) =>
             {
-                var detectOptions = new LangDetectOptions(
-                    Settings.ImageTranslateLanguageDetector,
-                    Settings.ImageTranslateLocalDetectorRate,
-                    Settings.ImageTranslateSourceLangIfAuto,
-                    Settings.ImageTranslateFirstLanguage,
-                    Settings.ImageTranslateSecondLanguage);
-
-                var (isSuccess, source, target) = await LanguageDetector
-                    .GetLanguageAsync(
-                        block.Text,
-                        Settings.ImageTranslateSourceLang,
-                        Settings.ImageTranslateTargetLang,
-                        cancellationToken,
-                        options: detectOptions)
-                    .ConfigureAwait(false);
-                if (!isSuccess)
+                TranslateResult result;
+                try
                 {
-                    _logger.LogWarning($"Language detection failed for text: {block.Text}");
-                    _snackbar.ShowWarning(_i18n.GetTranslation("LanguageDetectionFailed"));
+                    result = await DirectTranslationRunner.TranslateAsync(block.Text, preprocessingSettings,
+                        _textPreprocessingService, tranSvc,
+                        (text, token) => LanguageDetector.GetLanguageAsync(text,
+                            sourceLanguage, targetLanguage, token,
+                            onCompleted: (isSuccess, _) =>
+                            {
+                                if (!isSuccess)
+                                    _snackbar.ShowWarning(_i18n.GetTranslation("LanguageDetectionFailed"));
+                            },
+                            options: detectOptions), cancellationToken, translationPrompt).ConfigureAwait(false);
+                }
+                catch (TextPreprocessingException ex)
+                {
+                    _logger.LogWarning("Image preprocessing failed: rule {RuleId}, kind {ErrorKind}", ex.RuleId, ex.ErrorKind);
+                    preprocessingErrors.TryAdd((ex.RuleId, ex.ErrorKind), ex);
+                    Interlocked.Increment(ref failedBlocks);
                     return;
                 }
-                if (string.IsNullOrWhiteSpace(block.Text))
+                catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+                {
+                    throw;
+                }
+                catch (Exception ex)
+                {
+                    _logger.LogWarning("Image translation block failed: {ErrorType}", ex.GetType().Name);
+                    Interlocked.Increment(ref failedBlocks);
                     return;
-
-                var result = new TranslateResult();
-                await tranSvc.TranslateAsync(new TranslateRequest(block.Text, source, target), result, cancellationToken);
-                if (result.IsSuccess && !string.IsNullOrWhiteSpace(result.Text))
+                }
+                if (result is { IsSuccess: true } && !string.IsNullOrWhiteSpace(result.Text))
                 {
                     var normalizedText = ImageTranslateTextOverlayLayout.NormalizeOverlayText(result.Text);
                     if (!string.IsNullOrWhiteSpace(normalizedText))
+                    {
                         block.Text = normalizedText;
+                        translatedBlocks.Add(block);
+                        return;
+                    }
                 }
-                else
-                {
-                    // 翻译失败（接口报错或返回空）：保留 OCR 原文，仅记录日志避免并发 snackbar 刷屏。
-                    var reason = result.IsSuccess ? "empty translation" : result.Text;
-                    _logger.LogWarning("Image translate failed for a block ({Reason}); keeping original OCR text", reason);
-                }
+                Interlocked.Increment(ref failedBlocks);
             });
 
             cancellationToken.ThrowIfCancellationRequested();
+            if (failedBlocks > 0)
+                _snackbar.ShowWarning(TextPreprocessingErrorText.FormatImageFailures(
+                    failedBlocks, preprocessingErrors.Values, _i18n.GetTranslation));
 
             _lastOcrResult.OcrContents.Clear();
             _lastOcrResult.OcrContents.AddRange(layoutBlocks.Select(x => x.ToOcrContent()));
 
             // 生成原图坐标系中的矢量译文覆盖文档，不再创建超采样结果位图。
-            _resultOverlayDocument = ImageTranslateRenderer.CreateTranslatedOverlay(
-                layoutBlocks, GetOverlayTheme());
+            _resultOverlayDocument = ImageTranslateRenderer.CreateTranslationResult(
+                layoutBlocks, translatedBlocks.ToHashSet(), GetOverlayTheme());
             _translatedSelectionWords = new ObservableCollection<OcrWord>(
                 _resultOverlayDocument.SelectableWords);
             Result = _lastOcrResult.Text;

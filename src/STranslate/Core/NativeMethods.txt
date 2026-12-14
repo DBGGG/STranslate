@@ -11,6 +11,8 @@ PeekMessage
 GetCursorInfo
 LoadCursor
 VIRTUAL_KEY
+SendInput
+MapVirtualKey
 
 KBDLLHOOKSTRUCT
 MSLLHOOKSTRUCT
@@ -33,6 +35,7 @@ WINDOW_STYLE
 
 WINDOW_LONG_PTR_INDEX
 GetForegroundWindow
+GetLastInputInfo
 SetForegroundWindow
 GetWindowRect
 GetShellWindow
@@ -62,6 +65,7 @@ GlobalFree
 GetOEMCP
 
 GetClipboardSequenceNumber
+RegisterClipboardFormat
 AddClipboardFormatListener
 RemoveClipboardFormatListener
 
@@ -95,3 +99,7 @@ CreateRoundRectRgn
 SetWindowRgn
 DWM_TNP_*
 SetLayeredWindowAttributes
+
+CUIAutomation
+IUIAutomation
+IUIAutomationTextPattern

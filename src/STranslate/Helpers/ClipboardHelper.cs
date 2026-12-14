@@ -4,78 +4,137 @@ using System.Text;
 using Windows.Win32;
 using Windows.Win32.Foundation;
 using Windows.Win32.System.Memory;
-using WindowsInput;
+using Windows.Win32.UI.Input.KeyboardAndMouse;
 
 namespace STranslate.Helpers;
 
 public class ClipboardHelper
 {
-    private static readonly InputSimulator _inputSimulator = new();
+    // 用未分配的虚拟键抑制 Alt/Win 菜单，避免在 Alt 仍按下时触发 Ctrl+Alt 快捷键。
+    private const VIRTUAL_KEY MenuMaskKey = (VIRTUAL_KEY)0xE8;
+    private static readonly UiaTextReader _uiaTextReader = new();
 
     /// <summary>
     ///     使用 SendInput API 模拟 Ctrl+C 或 Ctrl+V 键盘输入。
     /// </summary>
     /// <param name="isCopy">如果为 true，则模拟 Ctrl+C；否则模拟 Ctrl+V。</param>
-    public static void SendCtrlCV(bool isCopy = true)
+    public static void SendCtrlCV(bool isCopy = true) => SendCtrlCV(isCopy, SendKeyboardInputs);
+
+    internal static void SendCtrlCV(bool isCopy, Func<INPUT[], uint> sendInput)
     {
-        // 先清理可能存在的按键状态 ！！！很重要否则模拟复制会失败
-        _inputSimulator.Keyboard.KeyUp(VirtualKeyCode.CONTROL);
-        _inputSimulator.Keyboard.KeyUp(VirtualKeyCode.LCONTROL);
-        _inputSimulator.Keyboard.KeyUp(VirtualKeyCode.RCONTROL);
-        _inputSimulator.Keyboard.KeyUp(VirtualKeyCode.MENU);
-        _inputSimulator.Keyboard.KeyUp(VirtualKeyCode.LMENU);
-        _inputSimulator.Keyboard.KeyUp(VirtualKeyCode.RMENU);
-        _inputSimulator.Keyboard.KeyUp(VirtualKeyCode.LWIN);
-        _inputSimulator.Keyboard.KeyUp(VirtualKeyCode.RWIN);
-        _inputSimulator.Keyboard.KeyUp(VirtualKeyCode.SHIFT);
-        _inputSimulator.Keyboard.KeyUp(VirtualKeyCode.LSHIFT);
-        _inputSimulator.Keyboard.KeyUp(VirtualKeyCode.RSHIFT);
-
-        if (isCopy)
-            _inputSimulator.Keyboard.ModifiedKeyStroke(VirtualKeyCode.CONTROL, VirtualKeyCode.VK_C);
-        else
-            _inputSimulator.Keyboard.ModifiedKeyStroke(VirtualKeyCode.CONTROL, VirtualKeyCode.VK_V);
-    }
-
-    /// <summary>
-    ///     获取当前选中的文本。
-    /// </summary>
-    /// <param name="timeout">超时时间（以毫秒为单位），默认500ms</param>
-    /// <param name="cancellation">可以用来取消工作的取消标记</param>
-    /// <returns>返回当前选中的文本。</returns>
-    public static async Task<string?> GetSelectedTextAsync(int timeout = 500, CancellationToken cancellation = default)
-    {
-        using var cts = CancellationTokenSource.CreateLinkedTokenSource(cancellation);
-        cts.CancelAfter(timeout);
-
+        var key = isCopy ? VIRTUAL_KEY.VK_C : VIRTUAL_KEY.VK_V;
+        // 清理修饰键、抑制 Alt/Win 菜单和复制/粘贴必须在同一批次中发送，
+        // 避免用户松开 Ctrl 或其他模拟输入插入组合键中间。
+        INPUT[] inputs =
+        [
+            CreateKeyboardInput(VIRTUAL_KEY.VK_CONTROL, keyUp: true),
+            CreateKeyboardInput(VIRTUAL_KEY.VK_LCONTROL, keyUp: true),
+            CreateKeyboardInput(VIRTUAL_KEY.VK_RCONTROL, keyUp: true),
+            CreateKeyboardInput(VIRTUAL_KEY.VK_SHIFT, keyUp: true),
+            CreateKeyboardInput(VIRTUAL_KEY.VK_LSHIFT, keyUp: true),
+            CreateKeyboardInput(VIRTUAL_KEY.VK_RSHIFT, keyUp: true),
+            CreateKeyboardInput(MenuMaskKey),
+            CreateKeyboardInput(MenuMaskKey, keyUp: true),
+            CreateKeyboardInput(VIRTUAL_KEY.VK_MENU, keyUp: true),
+            CreateKeyboardInput(VIRTUAL_KEY.VK_LMENU, keyUp: true),
+            CreateKeyboardInput(VIRTUAL_KEY.VK_RMENU, keyUp: true),
+            CreateKeyboardInput(VIRTUAL_KEY.VK_LWIN, keyUp: true),
+            CreateKeyboardInput(VIRTUAL_KEY.VK_RWIN, keyUp: true),
+            CreateKeyboardInput(VIRTUAL_KEY.VK_CONTROL),
+            CreateKeyboardInput(key),
+            CreateKeyboardInput(key, keyUp: true),
+            CreateKeyboardInput(VIRTUAL_KEY.VK_CONTROL, keyUp: true)
+        ];
         try
         {
-            return await GetSelectedTextImplAsync(timeout);
+            if (sendInput(inputs) != inputs.Length)
+                throw new InvalidOperationException("模拟复制或粘贴的按键未能全部发送，请检查目标程序的权限级别。");
         }
-        catch (OperationCanceledException)
+        catch
         {
-            return GetText()?.Trim(); // 超时时返回当前剪贴板内容
+            // 部分发送可能留下按住的屏蔽键、C/V 或 Ctrl，尽力释放并保留原始异常。
+            try
+            {
+                sendInput([
+                    CreateKeyboardInput(MenuMaskKey, keyUp: true),
+                    CreateKeyboardInput(key, keyUp: true),
+                    CreateKeyboardInput(VIRTUAL_KEY.VK_CONTROL, keyUp: true)
+                ]);
+            }
+            catch
+            {
+                // 目标权限等原因也可能阻止清理输入。
+            }
+            throw;
         }
     }
 
+    private static INPUT CreateKeyboardInput(VIRTUAL_KEY key, bool keyUp = false)
+    {
+        var flags = keyUp ? KEYBD_EVENT_FLAGS.KEYEVENTF_KEYUP : 0;
+        if (key is VIRTUAL_KEY.VK_RCONTROL or VIRTUAL_KEY.VK_RMENU or VIRTUAL_KEY.VK_LWIN or VIRTUAL_KEY.VK_RWIN)
+            flags |= KEYBD_EVENT_FLAGS.KEYEVENTF_EXTENDEDKEY;
+
+        var input = new INPUT { type = INPUT_TYPE.INPUT_KEYBOARD };
+        input.Anonymous.ki.wVk = key;
+        input.Anonymous.ki.wScan = (ushort)(PInvoke.MapVirtualKey((uint)key, 0) & 0xFF);
+        input.Anonymous.ki.dwFlags = flags;
+        return input;
+    }
+
+    private static uint SendKeyboardInputs(INPUT[] inputs) => PInvoke.SendInput(inputs, Marshal.SizeOf<INPUT>());
+
     /// <summary>
-    ///     获取选中文本实现
+    ///     优先通过 UI Automation 获取选中文本，失败时回退到模拟复制。
+    /// </summary>
+    /// <param name="timeout">剪贴板取词超时（毫秒），默认500ms；UIA 额外最多等待250ms且不超过此值</param>
+    /// <param name="cancellation">可以用来取消工作的取消标记</param>
+    /// <returns>返回当前选中的文本。</returns>
+    public static Task<string?> GetSelectedTextAsync(int timeout = 500, CancellationToken cancellation = default)
+        => GetSelectedTextAsync(timeout, preferUia: true, cancellation);
+
+    internal static async Task<string?> GetSelectedTextAsync(
+        int timeout, bool preferUia, CancellationToken cancellation = default)
+    {
+        cancellation.ThrowIfCancellationRequested();
+        var foregroundWindow = Win32Helper.GetForegroundWindow();
+        if (foregroundWindow == 0)
+            return null;
+
+        var text = preferUia ? await _uiaTextReader.TryGetSelectedTextAsync(timeout, cancellation) : null;
+        cancellation.ThrowIfCancellationRequested();
+
+        // 等待 UIA 时用户可能切换窗口，不向新的前台窗口发送复制按键。
+        if (Win32Helper.GetForegroundWindow() != foregroundWindow)
+            return null;
+
+        if (!string.IsNullOrEmpty(text))
+            return text;
+
+        return await GetSelectedTextFromClipboardAsync(timeout, cancellation);
+    }
+
+    /// <summary>
+    ///     模拟复制并读取选中文本。
     /// </summary>
     /// <param name="timeout">超时时间（毫秒）</param>
     /// <returns>返回当前选中的文本</returns>
-    private static async Task<string?> GetSelectedTextImplAsync(int timeout = 500)
+    private static async Task<string?> GetSelectedTextFromClipboardAsync(int timeout, CancellationToken cancellation)
     {
+        cancellation.ThrowIfCancellationRequested();
         var originalText = GetText();
         uint originalSequence = PInvoke.GetClipboardSequenceNumber();
 
         // 发送复制命令
+        cancellation.ThrowIfCancellationRequested();
         SendCtrlCV();
 
-        var startTime = Environment.TickCount;
+        var startTime = Environment.TickCount64;
         var hasSequenceChanged = false;
 
-        while (Environment.TickCount - startTime < timeout)
+        while (Environment.TickCount64 - startTime < timeout)
         {
+            cancellation.ThrowIfCancellationRequested();
             uint currentSequence = PInvoke.GetClipboardSequenceNumber();
 
             // 检查序列号是否变化
@@ -83,14 +142,19 @@ public class ClipboardHelper
             {
                 hasSequenceChanged = true;
                 // 序列号变化后，等待一段时间确保内容完全更新
-                await Task.Delay(30);
+                await Task.Delay(30, cancellation);
                 break;
             }
 
-            await Task.Delay(10);
+            await Task.Delay(10, cancellation);
         }
 
-        var currentText = GetText();
+        cancellation.ThrowIfCancellationRequested();
+        var currentText = GetText(out var textSequence);
+
+        // 模拟复制写入的内容会被 Ditto 等剪贴板历史工具记录，在这次复制的内容上追加忽略标记。
+        if (hasSequenceChanged && !string.IsNullOrEmpty(currentText))
+            TryAddIgnoreFormats(textSequence);
 
         // 如果序列号变化了，或者内容发生了变化，或者原本就没有内容
         if (hasSequenceChanged ||
@@ -126,6 +190,58 @@ public class ClipboardHelper
     private const uint CustomFormat3 = 49504; // 自定义格式 3
     private const uint CustomFormat4 = 50103; // 自定义格式 4
     private const uint CustomFormat5 = 50104; // 自定义格式 5
+
+    // 剪贴板监听和历史工具识别的忽略标记：Ditto 等第三方工具识别 Clipboard Viewer Ignore；
+    // Windows 剪贴板历史与云剪贴板识别 ExcludeClipboardContentFromMonitorProcessing。
+    // https://learn.microsoft.com/windows/win32/dataxchg/clipboard-formats#cloud-clipboard-and-clipboard-history-formats
+    private static readonly Lazy<uint[]> IgnoreFormats = new(() =>
+    [
+        PInvoke.RegisterClipboardFormat("Clipboard Viewer Ignore"),
+        PInvoke.RegisterClipboardFormat("ExcludeClipboardContentFromMonitorProcessing")
+    ]);
+
+    /// <summary>
+    ///     当前剪贴板内容是否带有忽略标记。
+    /// </summary>
+    internal static bool HasIgnoreFormat() => IgnoreFormats.Value.Any(format => PInvoke.IsClipboardFormatAvailable(format));
+
+    /// <summary>
+    ///     在序列号为 <paramref name="sequence" /> 的剪贴板内容上追加忽略标记，保留原有格式。
+    ///     Ditto 在剪贴板变化约 100 毫秒后才保存，保存前会再次检查标记，因此会跳过这次复制；
+    ///     在标记追加之前已读取剪贴板的工具仍会记录。源程序通过 OLE 写入剪贴板时，
+    ///     通过 OLE 读取剪贴板的工具（如 Windows 剪贴板历史）读到的是源程序的数据对象，看不到追加的标记。
+    /// </summary>
+    private static unsafe void TryAddIgnoreFormats(uint sequence)
+    {
+        // 剪贴板被占用时跳过，不重试；取词结果不受影响。
+        if (!PInvoke.OpenClipboard(default))
+            return;
+
+        try
+        {
+            // 读取之后已有新的复制时跳过，避免把标记加到用户新复制的内容上。
+            if (PInvoke.GetClipboardSequenceNumber() != sequence)
+                return;
+
+            // 不调用 EmptyClipboard，直接追加格式；标记只需存在，内容不会被读取。
+            foreach (var format in IgnoreFormats.Value)
+            {
+                var hGlobal = PInvoke.GlobalAlloc(GLOBAL_ALLOC_FLAGS.GHND, 1);
+                if (hGlobal.IsNull)
+                    return;
+
+                if (PInvoke.SetClipboardData(format, new HANDLE(hGlobal.Value)).IsNull)
+                {
+                    PInvoke.GlobalFree(hGlobal);
+                    return;
+                }
+            }
+        }
+        finally
+        {
+            PInvoke.CloseClipboard();
+        }
+    }
 
     // https://github.com/CopyText/TextCopy/blob/main/src/TextCopy/WindowsClipboard.cs
 
@@ -187,10 +303,14 @@ public class ClipboardHelper
         }
     }
 
-    public static string? GetText()
+    public static string? GetText() => GetText(out _);
+
+    /// <param name="sequence">读取时的剪贴板序列号，用于之后确认剪贴板没有再被改写。</param>
+    private static string? GetText(out uint sequence)
     {
         // 先占有剪贴板，再检查可用格式，减少 TOCTTOU 竞态
         TryOpenClipboard();
+        sequence = PInvoke.GetClipboardSequenceNumber();
 
         var support = SupportedFormats.Any(format => PInvoke.IsClipboardFormatAvailable(format));
         if (!support)

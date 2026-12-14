@@ -52,6 +52,9 @@
     <sys:String x:Key="General_DisableGlobalHotkeys">Disable Global Hotkeys</sys:String>
     <sys:String x:Key="General_IgnoreHotkeysOnFullscreen">Ignore Hotkeys in Fullscreen Mode</sys:String>
     <sys:String x:Key="General_IgnoreHotkeysOnFullscreenDescription">Lower priority than "Disable Global Hotkeys", usually used in gaming scenarios.</sys:String>
+    <sys:String x:Key="General_FavoriteLanguages">Favorite languages</sys:String>
+    <sys:String x:Key="General_FavoriteLanguagesDescription">Choose the languages shown in translation and OCR lists. Clear the selection to show all languages.</sys:String>
+    <sys:String x:Key="SelectLanguages">Select languages</sys:String>
     <sys:String x:Key="General_LanguageDetector">Language Detector</sys:String>
     <sys:String x:Key="General_LocalDetector">Local Detection Chinese-English Character Ratio</sys:String>
     <sys:String x:Key="General_LocalDetectorDescription">Only applies to "Local Detection" for the proportion of English characters to total characters in Chinese-English text.</sys:String>
@@ -84,15 +87,19 @@
     <sys:String x:Key="General_TextSeparatorHandleTypeDescription">Converts underscores or hyphens inside English/numeric identifiers to spaces. Disabled by default.</sys:String>
     <sys:String x:Key="General_TextSeparatorHandleScopes">Separator Handling Scope</sys:String>
     <sys:String x:Key="General_TextSeparatorHandleScopesDescription">Choose which text capture entry points apply separator handling. No selection keeps original text.</sys:String>
+    <sys:String x:Key="General_PreferUiaForSelectedText">Prefer UI Automation for Text Capture</sys:String>
+    <sys:String x:Key="General_PreferUiaForSelectedTextDescription">Try UI Automation (UIA) first and simulate copying if it fails. When disabled, capture always uses simulated copying.</sys:String>
     <sys:String x:Key="General_SelectedTextFetchTimeout">Text Capture Timeout</sys:String>
     <sys:String x:Key="General_SelectedTextFetchTimeoutDescription">Timeout for polling new clipboard text after simulated copy, in milliseconds. Returns as soon as text is updated; increase this for PDF apps that update slowly.</sys:String>
     <sys:String x:Key="General_SelectedTextFetchTimeoutPlaceholder">500</sys:String>
+    <sys:String x:Key="General_AudioPlaybackWarmup">Audio Playback Warm-up (ms)</sys:String>
+    <sys:String x:Key="General_AudioPlaybackWarmupDescription">Play silence before audio to help with missing beginnings caused by output-device startup. 0 disables warm-up; try 500–2000 ms if needed. Adds a delay to each playback.</sys:String>
     <sys:String x:Key="General_CrosswordFetchFailedFallbackTarget">Word Selection Failure Fallback</sys:String>
     <sys:String x:Key="General_CrosswordFetchFailedFallbackTargetDescription">Choose whether to open input translation, show the main window, or only send a tray notification when selected text capture fails.</sys:String>
     <sys:String x:Key="General_ImageQuality">Image Quality</sys:String>
     <sys:String x:Key="General_ImageQualityDescription">Adjust the quality when processing images. Online OCR services may limit image size.</sys:String>
     <sys:String x:Key="General_DoubleClickTrayFunction">Double-Click Tray Function</sys:String>
-    <sys:String x:Key="General_DoubleClickTrayFunctionDescription">Selecting any action other than "None" will disable the tray single-click toggle main window display function.</sys:String>
+    <sys:String x:Key="General_DoubleClickTrayFunctionDescription">When a double-click action is enabled, a single click waits for the double-click interval before showing or hiding the main window. A double click only runs the selected action.</sys:String>
     <sys:String x:Key="General_Language">Language</sys:String>
     <sys:String x:Key="General_ScreenshotTranslate">Screenshot Translation</sys:String>
     <sys:String x:Key="General_ImageTranslate">Image Translation</sys:String>
@@ -232,6 +239,28 @@
     <sys:String x:Key="Hotkey_IncrementalTranslateDescription" xml:space="preserve">Hold down the hotkey and select text to continuously append content. Release the mouse to translate immediately.&#10;Only supports single keys, excludes Win/Alt/Ctrl/Shift</sys:String>
     <!--  // Translation Page //  -->
     <sys:String x:Key="ReplaceService">Replace Trans</sys:String>
+    <sys:String x:Key="General_TextPreprocessing">Translation replacements</sys:String>
+    <sys:String x:Key="General_TextPreprocessingDescription">Replace text before main-window translation, dictionary lookups, replace translation, and image translation.</sys:String>
+    <sys:String x:Key="General_TextPreprocessingScope">Applies to automatic/manual translation and dictionary lookups in the main window (including text captured by screenshots, text selection and clipboard monitoring), and replace translation. Image translation processes each text block separately. Only outgoing text is replaced; the original input is kept. OCR recognition, back translation, text-to-speech, vocabulary saving, and viewing history do not run these rules. History shows the request snapshot saved at the time.</sys:String>
+    <sys:String x:Key="General_TextPreprocessingManage">Manage rules</sys:String>
+    <sys:String x:Key="General_TextPreprocessingEnable">Enable translation replacements</sys:String>
+    <sys:String x:Key="General_TextPreprocessingMode">Mode</sys:String>
+    <sys:String x:Key="General_TextPreprocessingPlainText">Plain text</sys:String>
+    <sys:String x:Key="General_TextPreprocessingRegex">Regex</sys:String>
+    <sys:String x:Key="General_TextPreprocessingFind">Find</sys:String>
+    <sys:String x:Key="General_TextPreprocessingHelp">Rules run from top to bottom. An empty replacement deletes matches. Plain text is literal; regex supports $1, ${name}, and inline options such as (?m) and (?s).</sys:String>
+    <sys:String x:Key="Translate_TextPreprocessingReplacement">Replacement text</sys:String>
+    <sys:String x:Key="Translate_TextPreprocessingMoveUp">Move rule up</sys:String>
+    <sys:String x:Key="Translate_TextPreprocessingMoveDown">Move rule down</sys:String>
+    <sys:String x:Key="Translate_TextPreprocessingIgnoreCase">Ignore case</sys:String>
+    <sys:String x:Key="TranslatePreprocessingFailed">Translation pre-processing rule failed: {0}</sys:String>
+    <sys:String x:Key="TranslatePreprocessingEmpty">Translation pre-processing produced no translatable text.</sys:String>
+    <sys:String x:Key="TranslatePreprocessingInvalidConfiguration">The replacement configuration is invalid. Correct it in Settings before translating.</sys:String>
+    <sys:String x:Key="TranslatePreprocessingTimeout">Replacement rule timed out: {0}</sys:String>
+    <sys:String x:Key="TranslatePreprocessingOutputLimit">Replacement output exceeded the length limit: {0}</sys:String>
+    <sys:String x:Key="TranslatePreprocessingBlocksFailed">{0} image blocks could not be processed. Their original content was kept.</sys:String>
+    <sys:String x:Key="Translate_TextPreprocessingNewRule">Rule {0}</sys:String>
+    <sys:String x:Key="Translate_TextPreprocessingErrorPosition">Position {0}.</sys:String>
     <sys:String x:Key="ImTranService">Image Trans</sys:String>
     <sys:String x:Key="NoServiceEnabled">No Service Enabled</sys:String>
     <sys:String x:Key="SpecialServiceInfo">Drag services from the left here, or right-click to select and enable.</sys:String>
@@ -416,15 +445,32 @@
     <sys:String x:Key="DownloadFailed">Download failed: {0} {1}</sys:String>
     <sys:String x:Key="DownloadException">Download exception: {0}</sys:String>
     <sys:String x:Key="DeleteFailed">Delete failed: {0} {1}</sys:String>
+    <sys:String x:Key="DeleteException">Delete exception: {0}</sys:String>
     <sys:String x:Key="RenameFailed">Rename failed: {0} {1}</sys:String>
     <sys:String x:Key="RenameException">Rename exception: {0}</sys:String>
     <sys:String x:Key="BackupMethod">Backup Method</sys:String>
-    <sys:String x:Key="BackupMethodDescription">Supports local and WebDav backup/restore. The software will automatically restart during the process</sys:String>
+    <sys:String x:Key="BackupMethodDescription">Supports local, WebDav and S3 backup/restore. The software will automatically restart during the process</sys:String>
     <sys:String x:Key="WebDavAddress">WebDav Address</sys:String>
     <sys:String x:Key="WebDavUsername">WebDav Username</sys:String>
     <sys:String x:Key="WebDavPassword">WebDav Password</sys:String>
     <sys:String x:Key="WebDavBackupNotice">WebDAV Backup Information</sys:String>
     <sys:String x:Key="WebDavBackupNoticeDescription" xml:space="preserve">A WebDAV backup has two stages: compression and upload. Do not start the application manually during compression. After restarting automatically, the application will continue uploading; the process is complete when you receive the backup result notification.&#10;Compression may take longer when many plugins are installed.&#10;If the connection to your WebDAV service is unstable, increase the timeout under Settings → Network → HTTP Timeout.</sys:String>
+    <sys:String x:Key="S3Provider">Service Provider</sys:String>
+    <sys:String x:Key="S3ProviderAwsS3">AWS S3</sys:String>
+    <sys:String x:Key="S3ProviderCloudflareR2">Cloudflare R2</sys:String>
+    <sys:String x:Key="S3ProviderMinio">MinIO</sys:String>
+    <sys:String x:Key="S3ProviderCustom">Custom</sys:String>
+    <sys:String x:Key="S3Endpoint">S3 Endpoint</sys:String>
+    <sys:String x:Key="S3EndpointDescription">Leave empty to use the AWS S3 default endpoint.</sys:String>
+    <sys:String x:Key="S3Region">Region</sys:String>
+    <sys:String x:Key="S3RegionDescription">Use auto for Cloudflare R2; MinIO usually uses us-east-1.</sys:String>
+    <sys:String x:Key="S3Bucket">Bucket</sys:String>
+    <sys:String x:Key="S3AccessKey">Access Key</sys:String>
+    <sys:String x:Key="S3SecretKey">Secret Key</sys:String>
+    <sys:String x:Key="S3ForcePathStyle">Path Style</sys:String>
+    <sys:String x:Key="S3ForcePathStyleDescription">Enable this if your S3-compatible service requires path-style addressing (commonly MinIO).</sys:String>
+    <sys:String x:Key="S3BackupNotice">S3 Backup Information</sys:String>
+    <sys:String x:Key="S3BackupNoticeDescription" xml:space="preserve">S3 backup uses the same compression and upload flow as WebDAV. The bucket must already exist and backups are stored under the STranslate/ prefix. Use an access key that can list, read, write and delete objects in that bucket.</sys:String>
     <sys:String x:Key="Backup">Backup</sys:String>
     <sys:String x:Key="CreateBackup">Create Backup</sys:String>
     <sys:String x:Key="Restore">Restore</sys:String>
@@ -528,6 +574,24 @@
     <sys:String x:Key="TranslateFail">Translate failed</sys:String>
 
     <!--  // Prompt //  -->
+    <sys:String x:Key="PromptLibraryTitle">Prompts</sys:String>
+    <sys:String x:Key="SharedPromptEdit">Edit shared prompt</sys:String>
+    <sys:String x:Key="SharedPromptName">Prompt name</sys:String>
+    <sys:String x:Key="SharedPromptUsedBy">Services using this prompt: {0}</sys:String>
+    <sys:String x:Key="PromptImport">Import</sys:String>
+    <sys:String x:Key="PromptExport">Export</sys:String>
+    <sys:String x:Key="PromptImportEmpty">This file contains no prompts to import.</sys:String>
+    <sys:String x:Key="PromptImportCount">New prompts added: {0}.</sys:String>
+    <sys:String x:Key="PromptImportFailed">Import failed</sys:String>
+    <sys:String x:Key="SharedPromptUp">Move up</sys:String>
+    <sys:String x:Key="SharedPromptDown">Move down</sys:String>
+    <sys:String x:Key="SharedPromptInvalid">Enter a name and at least one message. Fill in each message.</sys:String>
+    <sys:String x:Key="SharedPromptDuplicateName">A prompt with this name already exists in this category.</sys:String>
+    <sys:String x:Key="SharedPromptRevert">These services will use their default prompt: {0}</sys:String>
+    <sys:String x:Key="SharedPromptNewDefault">“{1}” will become the default for {0}.</sys:String>
+    <sys:String x:Key="SharedPromptRestoreDefault">The built-in “{1}” will be restored as the default for {0}.</sys:String>
+    <sys:String x:Key="SharedPromptTextVariables">Variables: $source (source language), $target (target language), $content (input text)</sys:String>
+    <sys:String x:Key="SharedPromptOcrVariables">Variable: $target (recognition language). The image is sent with the request.</sys:String>
     <sys:String x:Key="NewPrompt">New Prompt</sys:String>
     <sys:String x:Key="NewPromptSuffix">_New</sys:String>
     <sys:String x:Key="EditPrompt">Edit Prompt</sys:String>
@@ -699,6 +763,7 @@
 
     <sys:String x:Key="BackupTypeLocal">Local</sys:String>
     <sys:String x:Key="BackupTypeWebDav">WebDav</sys:String>
+    <sys:String x:Key="BackupTypeS3">S3</sys:String>
 
     <sys:String x:Key="ImageQualityLow">Low</sys:String>
     <sys:String x:Key="ImageQualityMedium">Medium</sys:String>
@@ -870,8 +935,8 @@
     <sys:String x:Key="ApiKey_Suggestion">Please enter API Key</sys:String>
     <sys:String x:Key="Model">Select Model</sys:String>
     <sys:String x:Key="Prompt_Header">Prompt Configuration</sys:String>
-    <sys:String x:Key="Prompt_Description">Select or edit the prompt template used for translation</sys:String>
-    <sys:String x:Key="Prompt_Placeholder">Select prompt template</sys:String>
+    <sys:String x:Key="Prompt_Description">Select or edit the prompt used for translation</sys:String>
+    <sys:String x:Key="Prompt_Placeholder">Select a prompt</sys:String>
     <sys:String x:Key="EditPrompt_ToolTip">Edit Prompt</sys:String>
     <sys:String x:Key="EditPrompt_Content">Edit</sys:String>
     <sys:String x:Key="Temperature">Temperature Control</sys:String>
@@ -887,4 +952,34 @@
     <sys:String x:Key="General_ImageTranslateOnLayoutChanged">Image translation: translate on segmentation change</sys:String>
     <sys:String x:Key="General_OcrOnServiceChanged">OCR window: recognize on service change</sys:String>
     <sys:String x:Key="General_OcrOnLanguageChanged">OCR window: recognize on language change</sys:String>
+    <sys:String x:Key="General_TextPreprocessingRuleName">Rule name</sys:String>
+    <sys:String x:Key="General_TextPreprocessingEditMultiline">Edit selected rule (multiline)</sys:String>
+    <sys:String x:Key="General_TextPreprocessingTest">Test rules</sys:String>
+    <sys:String x:Key="General_TextPreprocessingTestInput">Enter sample text; hover over highlights to inspect replacements</sys:String>
+    <sys:String x:Key="General_TextPreprocessingRunTest">Run test</sys:String>
+    <sys:String x:Key="General_TextPreprocessingTestSummary">{0} rules changed the text.</sys:String>
+    <sys:String x:Key="General_TextPreprocessingDeleted">This content was deleted</sys:String>
+    <sys:String x:Key="General_TextPreprocessingReplacementResult">Text sent to the service</sys:String>
+    <sys:String x:Key="General_TextPreprocessingCopyRequest">Copy sent text</sys:String>
+    <sys:String x:Key="General_TextPreprocessingStatusEnabled">Enabled · {0} rules</sys:String>
+    <sys:String x:Key="General_TextPreprocessingStatusDisabled">Disabled</sys:String>
+    <sys:String x:Key="General_TextPreprocessingExportDetails">Export sent text and languages</sys:String>
+    <sys:String x:Key="General_TextPreprocessingRegexHint">Check parentheses, escapes, and capture groups.</sys:String>
+    <sys:String x:Key="General_TextPreprocessingRegexParenthesis">A closing parenthesis is missing.</sys:String>
+    <sys:String x:Key="General_TextPreprocessingRegexBracket">A character class is missing its closing bracket.</sys:String>
+    <sys:String x:Key="General_TextPreprocessingRegexEscape">An escape sequence is invalid.</sys:String>
+    <sys:String x:Key="General_TextPreprocessingUnchanged">Unchanged</sys:String>
+    <sys:String x:Key="General_TextPreprocessingRequestUnavailable">Request text was not recorded</sys:String>
+    <sys:String x:Key="General_TextPreprocessingSummary">Replace outgoing text while keeping the original.</sys:String>
+    <sys:String x:Key="General_TextPreprocessingScopeTitle">Scope</sys:String>
+    <sys:String x:Key="ModelSelection_RefreshModels">Refresh model list</sys:String>
+    <sys:String x:Key="ModelSelection_CancelRefreshModels">Cancel fetching models</sys:String>
+    <sys:String x:Key="ModelSelection_ModelsLoading">Fetching models…</sys:String>
+    <sys:String x:Key="ModelSelection_ModelsLoaded">Fetched {0} models.</sys:String>
+    <sys:String x:Key="ModelSelection_ModelsUnavailable">No model list available. You can enter a model ID manually.</sys:String>
+    <sys:String x:Key="ModelSelection_ModelsInvalidResponse">The service returned an invalid model list.</sys:String>
+    <sys:String x:Key="ModelSelection_ModelsTimeout">The model request timed out.</sys:String>
+    <sys:String x:Key="ModelSelection_ModelsRequestFailed">Could not fetch models. Check the address and credentials.</sys:String>
+    <sys:String x:Key="ModelSelection_VisionUnknown">Image support unconfirmed</sys:String>
+    <sys:String x:Key="ModelSelection_OnlineModel">Online model. Select to save locally.</sys:String>
 </ResourceDictionary>

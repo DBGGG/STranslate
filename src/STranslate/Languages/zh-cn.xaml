@@ -52,6 +52,9 @@
     <sys:String x:Key="General_DisableGlobalHotkeys">禁用全局热键</sys:String>
     <sys:String x:Key="General_IgnoreHotkeysOnFullscreen">全屏模式下忽略热键</sys:String>
     <sys:String x:Key="General_IgnoreHotkeysOnFullscreenDescription">优先级低于「禁用全局热键」一般用于游戏场景</sys:String>
+    <sys:String x:Key="General_FavoriteLanguages">常用语言</sys:String>
+    <sys:String x:Key="General_FavoriteLanguagesDescription">选择翻译和 OCR 下拉框显示的语种。清空勾选可显示全部语言。</sys:String>
+    <sys:String x:Key="SelectLanguages">选择语种</sys:String>
     <sys:String x:Key="General_LanguageDetector">语言检测器</sys:String>
     <sys:String x:Key="General_LocalDetector">本地识别中英字符比例</sys:String>
     <sys:String x:Key="General_LocalDetectorDescription">仅针对「本地识别」中英文情况下英文字符占总字符数的比例</sys:String>
@@ -84,15 +87,19 @@
     <sys:String x:Key="General_TextSeparatorHandleTypeDescription">将英文/数字标识符中的下划线或中划线转换为空格，默认不处理。</sys:String>
     <sys:String x:Key="General_TextSeparatorHandleScopes">分隔符处理生效范围</sys:String>
     <sys:String x:Key="General_TextSeparatorHandleScopesDescription">选择哪些取词入口应用分隔符处理。未选择时保持原文本。</sys:String>
+    <sys:String x:Key="General_PreferUiaForSelectedText">优先使用 UI Automation 取词</sys:String>
+    <sys:String x:Key="General_PreferUiaForSelectedTextDescription">开启后优先通过 UI Automation（UIA）读取选区，失败时模拟复制。关闭后直接模拟复制取词。</sys:String>
     <sys:String x:Key="General_SelectedTextFetchTimeout">取词超时时间</sys:String>
     <sys:String x:Key="General_SelectedTextFetchTimeoutDescription">模拟复制后轮询剪贴板新文本的超时时间，单位：毫秒。写入成功会立即返回；部分 PDF 软件写入较慢时可适当调高。</sys:String>
     <sys:String x:Key="General_SelectedTextFetchTimeoutPlaceholder">500</sys:String>
+    <sys:String x:Key="General_AudioPlaybackWarmup">音频播放预热（毫秒）</sys:String>
+    <sys:String x:Key="General_AudioPlaybackWarmupDescription">播放正文前先输出静音，缓解输出设备启动导致的开头丢音。0 表示关闭；需要时可尝试 500–2000 毫秒。每次播放都会增加相应延迟。</sys:String>
     <sys:String x:Key="General_CrosswordFetchFailedFallbackTarget">划词取词失败回退目标</sys:String>
     <sys:String x:Key="General_CrosswordFetchFailedFallbackTargetDescription">划词取词失败后，选择输入翻译、显示主界面或仅发送托盘通知。</sys:String>
     <sys:String x:Key="General_ImageQuality">图片质量</sys:String>
     <sys:String x:Key="General_ImageQualityDescription">处理图片时质量调整，在线OCR服务可能会限制图片大小</sys:String>
     <sys:String x:Key="General_DoubleClickTrayFunction">双击托盘程序功能</sys:String>
-    <sys:String x:Key="General_DoubleClickTrayFunctionDescription">选择除「无操作」的其他操作会禁用托盘单击切换主窗口显示功能</sys:String>
+    <sys:String x:Key="General_DoubleClickTrayFunctionDescription">启用双击功能后，单击会等待双击判定结束再切换主窗口显示；双击仅执行所选操作。</sys:String>
     <sys:String x:Key="General_Language">语言</sys:String>
     <sys:String x:Key="General_ScreenshotTranslate">截图翻译</sys:String>
     <sys:String x:Key="General_ImageTranslate">图片翻译</sys:String>
@@ -232,6 +239,28 @@
     <sys:String x:Key="Hotkey_IncrementalTranslateDescription" xml:space="preserve">按住快捷键划词可持续追加内容，松开鼠标即刻翻译。&#10;仅支持单个按键，不包含 Win/Alt/Ctrl/Shift</sys:String>
     <!--  // Translation Page //  -->
     <sys:String x:Key="ReplaceService">替换翻译</sys:String>
+    <sys:String x:Key="General_TextPreprocessing">翻译前替换</sys:String>
+    <sys:String x:Key="General_TextPreprocessingDescription">发送前替换文本，适用于主窗口翻译、词典查询、替换翻译和图片翻译。</sys:String>
+    <sys:String x:Key="General_TextPreprocessingScope">适用于主窗口自动/手动翻译与词典查询（包括截图、划词、剪贴板等取词入口），以及替换翻译。图片翻译按文本块分别处理。规则仅替换发送文本，保留输入原文；OCR 识别、回译、朗读、生词本保存和历史展示不执行规则，历史详情使用当时保存的请求快照。</sys:String>
+    <sys:String x:Key="General_TextPreprocessingManage">管理规则</sys:String>
+    <sys:String x:Key="General_TextPreprocessingEnable">启用翻译前替换</sys:String>
+    <sys:String x:Key="General_TextPreprocessingMode">替换方式</sys:String>
+    <sys:String x:Key="General_TextPreprocessingPlainText">纯文本</sys:String>
+    <sys:String x:Key="General_TextPreprocessingRegex">正则</sys:String>
+    <sys:String x:Key="General_TextPreprocessingFind">查找内容</sys:String>
+    <sys:String x:Key="General_TextPreprocessingHelp">规则从上到下执行，替换文本留空表示删除。纯文本按字面替换；正则支持 $1、${name}，以及 (?m)、(?s) 等选项。</sys:String>
+    <sys:String x:Key="Translate_TextPreprocessingReplacement">替换文本</sys:String>
+    <sys:String x:Key="Translate_TextPreprocessingMoveUp">上移规则</sys:String>
+    <sys:String x:Key="Translate_TextPreprocessingMoveDown">下移规则</sys:String>
+    <sys:String x:Key="Translate_TextPreprocessingIgnoreCase">忽略大小写</sys:String>
+    <sys:String x:Key="TranslatePreprocessingFailed">翻译前替换规则执行失败：{0}</sys:String>
+    <sys:String x:Key="TranslatePreprocessingEmpty">翻译前替换后没有可翻译的文本。</sys:String>
+    <sys:String x:Key="TranslatePreprocessingInvalidConfiguration">翻译前替换配置损坏，请在设置中修正后重试。</sys:String>
+    <sys:String x:Key="TranslatePreprocessingTimeout">翻译前替换规则执行超时：{0}</sys:String>
+    <sys:String x:Key="TranslatePreprocessingOutputLimit">翻译前替换结果超过长度限制：{0}</sys:String>
+    <sys:String x:Key="TranslatePreprocessingBlocksFailed">{0} 个图片块未能完成处理，已保留原始内容。</sys:String>
+    <sys:String x:Key="Translate_TextPreprocessingNewRule">规则 {0}</sys:String>
+    <sys:String x:Key="Translate_TextPreprocessingErrorPosition">位置：{0}。</sys:String>
     <sys:String x:Key="ImTranService">图片翻译</sys:String>
     <sys:String x:Key="NoServiceEnabled">未启用服务</sys:String>
     <sys:String x:Key="SpecialServiceInfo">拖拽左侧服务至此或者右键选择以启用</sys:String>
@@ -416,15 +445,32 @@
     <sys:String x:Key="DownloadFailed">下载失败：{0} {1}</sys:String>
     <sys:String x:Key="DownloadException">下载异常：{0}</sys:String>
     <sys:String x:Key="DeleteFailed">删除失败：{0} {1}</sys:String>
+    <sys:String x:Key="DeleteException">删除异常：{0}</sys:String>
     <sys:String x:Key="RenameFailed">重命名失败：{0} {1}</sys:String>
     <sys:String x:Key="RenameException">重命名异常：{0}</sys:String>
     <sys:String x:Key="BackupMethod">备份方式</sys:String>
-    <sys:String x:Key="BackupMethodDescription">支持本地和WebDav的备份/恢复，过程中会自动重启软件</sys:String>
+    <sys:String x:Key="BackupMethodDescription">支持本地、WebDav 和 S3 的备份/恢复，过程中会自动重启软件</sys:String>
     <sys:String x:Key="WebDavAddress">WebDav 地址</sys:String>
     <sys:String x:Key="WebDavUsername">WebDav 用户名</sys:String>
     <sys:String x:Key="WebDavPassword">WebDav 密码</sys:String>
     <sys:String x:Key="WebDavBackupNotice">WebDAV 备份说明</sys:String>
     <sys:String x:Key="WebDavBackupNoticeDescription" xml:space="preserve">WebDAV 备份分为压缩和上传两个阶段。压缩期间请勿手动启动软件；软件自动重启后将继续上传，收到备份结果通知即表示流程结束。&#10;插件较多时压缩可能需要较长时间。&#10;如果连接 WebDAV 服务的网络状况不佳，可前往“设置 → 网络 → HTTP 超时”适当调大超时时间。</sys:String>
+    <sys:String x:Key="S3Provider">服务商预设</sys:String>
+    <sys:String x:Key="S3ProviderAwsS3">AWS S3</sys:String>
+    <sys:String x:Key="S3ProviderCloudflareR2">Cloudflare R2</sys:String>
+    <sys:String x:Key="S3ProviderMinio">MinIO</sys:String>
+    <sys:String x:Key="S3ProviderCustom">自定义</sys:String>
+    <sys:String x:Key="S3Endpoint">S3 服务地址</sys:String>
+    <sys:String x:Key="S3EndpointDescription">留空则使用 AWS S3 默认地址。</sys:String>
+    <sys:String x:Key="S3Region">区域</sys:String>
+    <sys:String x:Key="S3RegionDescription">Cloudflare R2 使用 auto；MinIO 通常使用 us-east-1。</sys:String>
+    <sys:String x:Key="S3Bucket">存储桶</sys:String>
+    <sys:String x:Key="S3AccessKey">Access Key</sys:String>
+    <sys:String x:Key="S3SecretKey">Secret Key</sys:String>
+    <sys:String x:Key="S3ForcePathStyle">路径风格</sys:String>
+    <sys:String x:Key="S3ForcePathStyleDescription">如果 S3 兼容服务要求路径风格寻址（常见于 MinIO），请开启。</sys:String>
+    <sys:String x:Key="S3BackupNotice">S3 备份说明</sys:String>
+    <sys:String x:Key="S3BackupNoticeDescription" xml:space="preserve">S3 备份与 WebDAV 使用相同的压缩和上传流程。存储桶必须已存在，备份会存放在 STranslate/ 前缀下。请使用具备该存储桶列举、读取、写入和删除权限的访问密钥。</sys:String>
     <sys:String x:Key="Backup">备份</sys:String>
     <sys:String x:Key="CreateBackup">创建备份</sys:String>
     <sys:String x:Key="Restore">恢复</sys:String>
@@ -528,6 +574,24 @@
     <sys:String x:Key="TranslateFail">翻译失败</sys:String>
 
     <!--  // Prompt //  -->
+    <sys:String x:Key="PromptLibraryTitle">提示词</sys:String>
+    <sys:String x:Key="SharedPromptEdit">编辑共享提示词</sys:String>
+    <sys:String x:Key="SharedPromptName">提示词名称</sys:String>
+    <sys:String x:Key="SharedPromptUsedBy">正在使用此提示词的服务：{0}</sys:String>
+    <sys:String x:Key="PromptImport">导入</sys:String>
+    <sys:String x:Key="PromptExport">导出</sys:String>
+    <sys:String x:Key="PromptImportEmpty">这个文件中没有可导入的提示词。</sys:String>
+    <sys:String x:Key="PromptImportCount">已新增 {0} 条提示词。</sys:String>
+    <sys:String x:Key="PromptImportFailed">导入失败</sys:String>
+    <sys:String x:Key="SharedPromptUp">上移</sys:String>
+    <sys:String x:Key="SharedPromptDown">下移</sys:String>
+    <sys:String x:Key="SharedPromptInvalid">请输入提示词名称，并为每条消息填写内容。</sys:String>
+    <sys:String x:Key="SharedPromptDuplicateName">该用途下已有同名提示词，请换一个名称。</sys:String>
+    <sys:String x:Key="SharedPromptRevert">以下服务将恢复默认提示词：{0}</sys:String>
+    <sys:String x:Key="SharedPromptNewDefault">{0}的默认提示词将改为“{1}”。</sys:String>
+    <sys:String x:Key="SharedPromptRestoreDefault">{0}将恢复内置默认提示词“{1}”。</sys:String>
+    <sys:String x:Key="SharedPromptTextVariables">可用变量：$source（源语言）、$target（目标语言）、$content（原文）</sys:String>
+    <sys:String x:Key="SharedPromptOcrVariables">可用变量：$target（识别语言）。图片随请求发送。</sys:String>
     <sys:String x:Key="NewPrompt">新提示词</sys:String>
     <sys:String x:Key="NewPromptSuffix">_新</sys:String>
     <sys:String x:Key="EditPrompt">编辑提示词</sys:String>
@@ -700,6 +764,7 @@
 
     <sys:String x:Key="BackupTypeLocal">本地备份</sys:String>
     <sys:String x:Key="BackupTypeWebDav">WebDav备份</sys:String>
+    <sys:String x:Key="BackupTypeS3">S3备份</sys:String>
 
     <sys:String x:Key="ImageQualityLow">低质量</sys:String>
     <sys:String x:Key="ImageQualityMedium">中等质量</sys:String>
@@ -871,8 +936,8 @@
     <sys:String x:Key="ApiKey_Suggestion">请输入密钥</sys:String>
     <sys:String x:Key="Model">请选择模型</sys:String>
     <sys:String x:Key="Prompt_Header">提示词配置</sys:String>
-    <sys:String x:Key="Prompt_Description">选择或编辑翻译使用的提示词模板</sys:String>
-    <sys:String x:Key="Prompt_Placeholder">选择提示词模板</sys:String>
+    <sys:String x:Key="Prompt_Description">选择或编辑翻译使用的提示词</sys:String>
+    <sys:String x:Key="Prompt_Placeholder">选择提示词</sys:String>
     <sys:String x:Key="EditPrompt_ToolTip">编辑提示词</sys:String>
     <sys:String x:Key="EditPrompt_Content">编辑</sys:String>
     <sys:String x:Key="Temperature">温度控制</sys:String>
@@ -888,4 +953,34 @@
     <sys:String x:Key="General_ImageTranslateOnLayoutChanged">图片翻译：切换分段后立即翻译</sys:String>
     <sys:String x:Key="General_OcrOnServiceChanged">OCR 界面：切换服务后立即识别</sys:String>
     <sys:String x:Key="General_OcrOnLanguageChanged">OCR 界面：切换语言后立即识别</sys:String>
+    <sys:String x:Key="General_TextPreprocessingRuleName">规则名称</sys:String>
+    <sys:String x:Key="General_TextPreprocessingEditMultiline">编辑选中规则（支持多行）</sys:String>
+    <sys:String x:Key="General_TextPreprocessingTest">测试规则</sys:String>
+    <sys:String x:Key="General_TextPreprocessingTestInput">输入测试文本；高亮处可悬停查看替换结果</sys:String>
+    <sys:String x:Key="General_TextPreprocessingRunTest">运行测试</sys:String>
+    <sys:String x:Key="General_TextPreprocessingTestSummary">本次有 {0} 条规则生效。</sys:String>
+    <sys:String x:Key="General_TextPreprocessingDeleted">此内容已删除</sys:String>
+    <sys:String x:Key="General_TextPreprocessingReplacementResult">实际发送文本</sys:String>
+    <sys:String x:Key="General_TextPreprocessingCopyRequest">复制实际发送文本</sys:String>
+    <sys:String x:Key="General_TextPreprocessingStatusEnabled">已启用 · {0} 条规则</sys:String>
+    <sys:String x:Key="General_TextPreprocessingStatusDisabled">已关闭</sys:String>
+    <sys:String x:Key="General_TextPreprocessingExportDetails">导出实际发送文本和语言</sys:String>
+    <sys:String x:Key="General_TextPreprocessingRegexHint">请检查括号、转义符和捕获组写法。</sys:String>
+    <sys:String x:Key="General_TextPreprocessingRegexParenthesis">缺少右括号。</sys:String>
+    <sys:String x:Key="General_TextPreprocessingRegexBracket">字符集合缺少右方括号。</sys:String>
+    <sys:String x:Key="General_TextPreprocessingRegexEscape">存在无效的转义符。</sys:String>
+    <sys:String x:Key="General_TextPreprocessingUnchanged">未替换</sys:String>
+    <sys:String x:Key="General_TextPreprocessingRequestUnavailable">未记录请求文本</sys:String>
+    <sys:String x:Key="General_TextPreprocessingSummary">仅替换发送文本，保留原文。</sys:String>
+    <sys:String x:Key="General_TextPreprocessingScopeTitle">适用范围</sys:String>
+    <sys:String x:Key="ModelSelection_RefreshModels">刷新模型列表</sys:String>
+    <sys:String x:Key="ModelSelection_CancelRefreshModels">取消获取模型</sys:String>
+    <sys:String x:Key="ModelSelection_ModelsLoading">正在获取模型…</sys:String>
+    <sys:String x:Key="ModelSelection_ModelsLoaded">已获取 {0} 个模型。</sys:String>
+    <sys:String x:Key="ModelSelection_ModelsUnavailable">未获取到模型列表，可手动输入模型 ID。</sys:String>
+    <sys:String x:Key="ModelSelection_ModelsInvalidResponse">服务返回的模型列表格式无效。</sys:String>
+    <sys:String x:Key="ModelSelection_ModelsTimeout">获取模型超时。</sys:String>
+    <sys:String x:Key="ModelSelection_ModelsRequestFailed">获取模型失败，请检查地址和密钥。</sys:String>
+    <sys:String x:Key="ModelSelection_VisionUnknown">视觉能力待确认</sys:String>
+    <sys:String x:Key="ModelSelection_OnlineModel">线上模型，选中后保存到本地。</sys:String>
 </ResourceDictionary>

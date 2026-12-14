@@ -52,6 +52,9 @@
     <sys:String x:Key="General_DisableGlobalHotkeys">غیرفعال‌ کردن کلیدهای میانبر سراسری</sys:String>
     <sys:String x:Key="General_IgnoreHotkeysOnFullscreen">نادیده گرفتن میانبرها در حالت تمام‌صفحه</sys:String>
     <sys:String x:Key="General_IgnoreHotkeysOnFullscreenDescription">اولویت کمتری نسبت به "غیرفعال‌سازی کلیدهای میانبر سراسری" دارد و معمولاً برای بازی‌ها استفاده می‌شود.</sys:String>
+    <sys:String x:Key="General_FavoriteLanguages">زبان‌های پرکاربرد</sys:String>
+    <sys:String x:Key="General_FavoriteLanguagesDescription">زبان‌های فهرست ترجمه و OCR را انتخاب کنید. برای نمایش همهٔ زبان‌ها، همهٔ انتخاب‌ها را پاک کنید.</sys:String>
+    <sys:String x:Key="SelectLanguages">انتخاب زبان‌ها</sys:String>
     <sys:String x:Key="General_LanguageDetector">تشخیص‌دهنده زبان</sys:String>
     <sys:String x:Key="General_LocalDetector">نسبت کاراکترهای انگلیسی به چینی در تشخیص محلی</sys:String>
     <sys:String x:Key="General_LocalDetectorDescription">تنها برای "تشخیص محلی" جهت تعیین نسبت کاراکترهای انگلیسی به کل کاراکترها در متون دو زبانه کاربرد دارد.</sys:String>
@@ -85,15 +88,19 @@
     <sys:String x:Key="General_TextSeparatorHandleTypeDescription">تبدیل خط‌تیره یا خط‌زیر در شناسه کلمات انگلیسی/عددی به فاصله. به طور پیش‌فرض غیرفعال است.</sys:String>
     <sys:String x:Key="General_TextSeparatorHandleScopes">محدوده اعمال مدیریت جداکننده‌ها</sys:String>
     <sys:String x:Key="General_TextSeparatorHandleScopesDescription">انتخاب ورودی‌های دریافت متن که پردازش جداکننده روی آن‌ها اعمال شود. عدم انتخاب باعث حفظ متن اصلی می‌شود.</sys:String>
+    <sys:String x:Key="General_PreferUiaForSelectedText">اولویت دادن به UI Automation برای دریافت متن</sys:String>
+    <sys:String x:Key="General_PreferUiaForSelectedTextDescription">ابتدا متن انتخاب‌شده از طریق UI Automation (UIA) خوانده می‌شود. در صورت خطا یا غیرفعال بودن این گزینه، از کپی شبیه‌سازی‌شده استفاده می‌شود.</sys:String>
     <sys:String x:Key="General_SelectedTextFetchTimeout">زمان مهلت دریافت متن انتخابی</sys:String>
     <sys:String x:Key="General_SelectedTextFetchTimeoutDescription">زمان مهلت برای استعلام متن جدید از حافظه موقت پس از کپی شبیه‌سازی‌شده، بر حسب میلی‌ثانیه. به محض به‌روزرسانی متن بازمی‌گردد؛ برای برنامه‌های PDF کند این مقدار را افزایش دهید.</sys:String>
     <sys:String x:Key="General_SelectedTextFetchTimeoutPlaceholder">500</sys:String>
+    <sys:String x:Key="General_AudioPlaybackWarmup">آماده‌سازی پخش صدا (میلی‌ثانیه)</sys:String>
+    <sys:String x:Key="General_AudioPlaybackWarmupDescription">پیش از صدا، سکوت پخش می‌شود تا حذف ابتدای صدا هنگام راه‌اندازی دستگاه خروجی کاهش یابد. ۰ غیرفعال می‌کند؛ در صورت نیاز ۵۰۰ تا ۲۰۰۰ میلی‌ثانیه را امتحان کنید. به هر پخش تأخیر اضافه می‌شود.</sys:String>
     <sys:String x:Key="General_CrosswordFetchFailedFallbackTarget">جایگزین عدم موفقیت در دریافت متن انتخابی</sys:String>
     <sys:String x:Key="General_CrosswordFetchFailedFallbackTargetDescription">انتخاب کنید در صورت ناموفق بودن دریافت متن انتخاب‌شده، ترجمه ورودی باز شود، پنجره اصلی نمایش داده شود یا فقط اعلان سینی سیستم ارسال شود.</sys:String>
     <sys:String x:Key="General_ImageQuality">کیفیت تصویر</sys:String>
     <sys:String x:Key="General_ImageQualityDescription">تنظیم کیفیت هنگام پردازش تصاویر. سرویس‌های آنلاین OCR ممکن است اندازه تصویر را محدود کنند.</sys:String>
     <sys:String x:Key="General_DoubleClickTrayFunction">عملکرد دوبار کلیک روی آیکون سینی</sys:String>
-    <sys:String x:Key="General_DoubleClickTrayFunctionDescription">انتخاب هر عملی به جز "بدون عمل"، عملکرد تک‌کلیک سینی برای نمایش/پنهان پنجره اصلی را غیرفعال می‌کند.</sys:String>
+    <sys:String x:Key="General_DoubleClickTrayFunctionDescription">با فعال شدن عملکرد دوبار کلیک، تک‌کلیک پس از پایان بازهٔ تشخیص دوبار کلیک، پنجرهٔ اصلی را نمایش می‌دهد یا پنهان می‌کند. دوبار کلیک فقط عملکرد انتخاب‌شده را اجرا می‌کند.</sys:String>
     <sys:String x:Key="General_Language">زبان</sys:String>
     <sys:String x:Key="General_ScreenshotTranslate">ترجمه اسکرین‌شات</sys:String>
     <sys:String x:Key="General_ImageTranslate">ترجمه تصویر</sys:String>
@@ -424,10 +431,11 @@ localhost;127.*;10.*;192.168.*;*.example.com</sys:String>
     <sys:String x:Key="DownloadFailed">دانلود ناموفق بود: {0} {1}</sys:String>
     <sys:String x:Key="DownloadException">خطای استثنا در دانلود: {0}</sys:String>
     <sys:String x:Key="DeleteFailed">حذف ناموفق بود: {0} {1}</sys:String>
+    <sys:String x:Key="DeleteException">خطای استثنا در حذف: {0}</sys:String>
     <sys:String x:Key="RenameFailed">تغییر نام ناموفق بود: {0} {1}</sys:String>
     <sys:String x:Key="RenameException">خطای استثنا در تغییر نام: {0}</sys:String>
     <sys:String x:Key="BackupMethod">روش پشتیبان‌گیری</sys:String>
-    <sys:String x:Key="BackupMethodDescription">پشتیبانی از پشتیبان‌گیری/بازیابی محلی و WebDav. نرم‌افزار در طول فرایند به طور خودکار راه‌اندازی مجدد می‌شود</sys:String>
+    <sys:String x:Key="BackupMethodDescription">پشتیبانی از پشتیبان‌گیری/بازیابی محلی، WebDav و S3. نرم‌افزار در طول فرایند به طور خودکار راه‌اندازی مجدد می‌شود</sys:String>
     <sys:String x:Key="WebDavAddress">آدرس WebDav</sys:String>
     <sys:String x:Key="WebDavUsername">نام کاربری WebDav</sys:String>
     <sys:String x:Key="WebDavPassword">رمز عبور WebDav</sys:String>
@@ -435,6 +443,22 @@ localhost;127.*;10.*;192.168.*;*.example.com</sys:String>
     <sys:String x:Key="WebDavBackupNoticeDescription" xml:space="preserve">پشتیبان‌گیری WebDAV دارای دو مرحله فشرده‌سازی و بارگذاری است. در طول فشرده‌سازی برنامه را به صورت دستی اجرا نکنید. پس از راه‌اندازی مجدد خودکار، بارگذاری ادامه می‌یابد؛ فرایند با دریافت اعلان نتیجه پایان می‌یابد.
 در صورت وجود افزونه‌های متعدد ممکن است فشرده‌سازی زمان بیشتری ببرد.
 اگر اتصال WebDAV ناپایدار است، زمان مهلت را در تنظیمات ← شبکه ← زمان مهلت HTTP افزایش دهید.</sys:String>
+    <sys:String x:Key="S3Provider">ارائه‌دهنده سرویس</sys:String>
+    <sys:String x:Key="S3ProviderAwsS3">AWS S3</sys:String>
+    <sys:String x:Key="S3ProviderCloudflareR2">Cloudflare R2</sys:String>
+    <sys:String x:Key="S3ProviderMinio">MinIO</sys:String>
+    <sys:String x:Key="S3ProviderCustom">سفارشی</sys:String>
+    <sys:String x:Key="S3Endpoint">نقطه پایانی S3</sys:String>
+    <sys:String x:Key="S3EndpointDescription">برای استفاده از نقطه پایانی پیش‌فرض AWS S3 خالی بگذارید.</sys:String>
+    <sys:String x:Key="S3Region">منطقه</sys:String>
+    <sys:String x:Key="S3RegionDescription">برای Cloudflare R2 از auto و برای MinIO معمولاً از us-east-1 استفاده کنید.</sys:String>
+    <sys:String x:Key="S3Bucket">باکت</sys:String>
+    <sys:String x:Key="S3AccessKey">کلید دسترسی</sys:String>
+    <sys:String x:Key="S3SecretKey">کلید مخفی</sys:String>
+    <sys:String x:Key="S3ForcePathStyle">سبک مسیر</sys:String>
+    <sys:String x:Key="S3ForcePathStyleDescription">اگر سرویس سازگار با S3 به آدرس‌دهی سبک مسیر نیاز دارد (معمولاً MinIO)، آن را فعال کنید.</sys:String>
+    <sys:String x:Key="S3BackupNotice">اطلاعات پشتیبان‌گیری S3</sys:String>
+    <sys:String x:Key="S3BackupNoticeDescription" xml:space="preserve">پشتیبان‌گیری S3 از همان فرآیند فشرده‌سازی و بارگذاری WebDAV استفاده می‌کند. باکت باید از قبل ایجاد شده باشد و نسخه‌های پشتیبان زیر پیشوند STranslate/ ذخیره می‌شوند. از کلید دسترسی با مجوز فهرست، خواندن، نوشتن و حذف اشیای آن باکت استفاده کنید.</sys:String>
     <sys:String x:Key="Backup">پشتیبان‌گیری</sys:String>
     <sys:String x:Key="CreateBackup">ایجاد پشتیبان</sys:String>
     <sys:String x:Key="Restore">بازیابی</sys:String>
@@ -538,6 +562,24 @@ localhost;127.*;10.*;192.168.*;*.example.com</sys:String>
     <sys:String x:Key="TranslateFail">ترجمه ناموفق بود</sys:String>
 
     <!--  // Prompt //  -->
+    <sys:String x:Key="PromptLibraryTitle">دستورها</sys:String>
+    <sys:String x:Key="SharedPromptEdit">ویرایش دستور مشترک</sys:String>
+    <sys:String x:Key="SharedPromptName">نام دستور</sys:String>
+    <sys:String x:Key="SharedPromptUsedBy">سرویس‌های استفاده‌کننده از دستور: {0}</sys:String>
+    <sys:String x:Key="PromptImport">وارد کردن</sys:String>
+    <sys:String x:Key="PromptExport">صدور</sys:String>
+    <sys:String x:Key="PromptImportEmpty">این فایل هیچ دستوری برای وارد کردن ندارد.</sys:String>
+    <sys:String x:Key="PromptImportCount">تعداد دستورهای افزوده‌شده: {0}</sys:String>
+    <sys:String x:Key="PromptImportFailed">درون‌ریزی ناموفق بود</sys:String>
+    <sys:String x:Key="SharedPromptUp">انتقال به بالا</sys:String>
+    <sys:String x:Key="SharedPromptDown">انتقال به پایین</sys:String>
+    <sys:String x:Key="SharedPromptInvalid">نام دستور را وارد کنید و دست‌کم یک پیام بنویسید. هیچ پیامی نباید خالی باشد.</sys:String>
+    <sys:String x:Key="SharedPromptDuplicateName">دستوری با این نام در این دسته وجود دارد.</sys:String>
+    <sys:String x:Key="SharedPromptRevert">این سرویس‌ها از دستور پیش‌فرض استفاده خواهند کرد: {0}</sys:String>
+    <sys:String x:Key="SharedPromptNewDefault">«{1}» دستور پیش‌فرض برای «{0}» خواهد شد.</sys:String>
+    <sys:String x:Key="SharedPromptRestoreDefault">دستور داخلی «{1}» به‌عنوان پیش‌فرض «{0}» بازیابی می‌شود.</sys:String>
+    <sys:String x:Key="SharedPromptTextVariables">متغیرها: $source (زبان مبدأ)، $target (زبان مقصد)، $content (متن ورودی)</sys:String>
+    <sys:String x:Key="SharedPromptOcrVariables">متغیر: $target (زبان تشخیص). تصویر همراه درخواست ارسال می‌شود.</sys:String>
     <sys:String x:Key="NewPrompt">پرامپت جدید</sys:String>
     <sys:String x:Key="NewPromptSuffix">_جدید</sys:String>
     <sys:String x:Key="EditPrompt">ویرایش پرامپت</sys:String>
@@ -709,6 +751,7 @@ localhost;127.*;10.*;192.168.*;*.example.com</sys:String>
 
     <sys:String x:Key="BackupTypeLocal">محلی</sys:String>
     <sys:String x:Key="BackupTypeWebDav">WebDav</sys:String>
+    <sys:String x:Key="BackupTypeS3">پشتیبان‌گیری S3</sys:String>
 
     <sys:String x:Key="ImageQualityLow">پایین</sys:String>
     <sys:String x:Key="ImageQualityMedium">متوسط</sys:String>
@@ -887,8 +930,8 @@ Alt+کلیک چپ -> تنظیمات ترجمه متن</sys:String>
     <sys:String x:Key="ApiKey_Suggestion">لطفاً کلید API را وارد کنید</sys:String>
     <sys:String x:Key="Model">انتخاب مدل</sys:String>
     <sys:String x:Key="Prompt_Header">پیکربندی پرامپت</sys:String>
-    <sys:String x:Key="Prompt_Description">انتخاب یا ویرایش الگوی پرامپت مورد استفاده برای ترجمه</sys:String>
-    <sys:String x:Key="Prompt_Placeholder">انتخاب الگوی پرامپت</sys:String>
+    <sys:String x:Key="Prompt_Description">انتخاب یا ویرایش دستور مورد استفاده برای ترجمه</sys:String>
+    <sys:String x:Key="Prompt_Placeholder">انتخاب دستور</sys:String>
     <sys:String x:Key="EditPrompt_ToolTip">ویرایش پرامپت</sys:String>
     <sys:String x:Key="EditPrompt_Content">ویرایش</sys:String>
     <sys:String x:Key="Temperature">میزان خلاقیت (Temperature)</sys:String>
@@ -898,4 +941,57 @@ Alt+کلیک چپ -> تنظیمات ترجمه متن</sys:String>
     <sys:String x:Key="ImageTranslatePinnedCopyAll">کپی تمام متن</sys:String>
     <sys:String x:Key="ImageTranslatePinnedShowOriginal">نمایش تصویر اصلی</sys:String>
     <sys:String x:Key="ImageTranslatePinnedShowTranslation">نمایش ترجمه</sys:String>
+    <!-- 翻译前替换 -->
+    <sys:String x:Key="General_TextPreprocessing">جایگزینی پیش از ترجمه</sys:String>
+    <sys:String x:Key="General_TextPreprocessingDescription">جایگزینی متن پیش از ترجمه در پنجره اصلی، جست‌وجوی واژه‌نامه، ترجمه جایگزین و ترجمه تصویر.</sys:String>
+    <sys:String x:Key="General_TextPreprocessingScope">برای ترجمه خودکار/دستی و جست‌وجوی واژه‌نامه در پنجره اصلی (شامل متن تصویر صفحه، متن انتخاب‌شده و کلیپ‌بورد) و ترجمه جایگزین اعمال می‌شود. در ترجمه تصویر، هر بخش متن جداگانه پردازش می‌شود. فقط متن ارسالی تغییر می‌کند و ورودی اصلی حفظ می‌شود. تشخیص OCR، ترجمه معکوس، خواندن متن، ذخیره واژگان و نمایش تاریخچه این قواعد را اجرا نمی‌کنند. تاریخچه درخواست ذخیره‌شده در همان زمان را نمایش می‌دهد.</sys:String>
+    <sys:String x:Key="General_TextPreprocessingManage">مدیریت قواعد</sys:String>
+    <sys:String x:Key="General_TextPreprocessingEnable">فعال‌سازی جایگزینی پیش از ترجمه</sys:String>
+    <sys:String x:Key="General_TextPreprocessingMode">روش</sys:String>
+    <sys:String x:Key="General_TextPreprocessingPlainText">متن ساده</sys:String>
+    <sys:String x:Key="General_TextPreprocessingRegex">عبارت منظم</sys:String>
+    <sys:String x:Key="General_TextPreprocessingFind">متن جستجو</sys:String>
+    <sys:String x:Key="General_TextPreprocessingHelp">قواعد از بالا به پایین اجرا می‌شوند. خالی گذاشتن متن جایگزین، موارد منطبق را حذف می‌کند. متن ساده به‌صورت لفظی جایگزین می‌شود؛ عبارت منظم از $1، ${name} و گزینه‌هایی مانند (?m) و (?s) پشتیبانی می‌کند.</sys:String>
+    <sys:String x:Key="Translate_TextPreprocessingReplacement">متن جایگزین</sys:String>
+    <sys:String x:Key="Translate_TextPreprocessingMoveUp">انتقال قاعده به بالا</sys:String>
+    <sys:String x:Key="Translate_TextPreprocessingMoveDown">انتقال قاعده به پایین</sys:String>
+    <sys:String x:Key="Translate_TextPreprocessingIgnoreCase">نادیده گرفتن بزرگی و کوچکی حروف</sys:String>
+    <sys:String x:Key="TranslatePreprocessingFailed">اجرای قاعدهٔ جایگزینی پیش از ترجمه ناموفق بود: {0}</sys:String>
+    <sys:String x:Key="TranslatePreprocessingEmpty">پس از جایگزینی، متنی برای ترجمه باقی نماند.</sys:String>
+    <sys:String x:Key="TranslatePreprocessingInvalidConfiguration">پیکربندی جایگزینی خراب است. پیش از ترجمه آن را در تنظیمات اصلاح کنید.</sys:String>
+    <sys:String x:Key="TranslatePreprocessingTimeout">زمان اجرای قاعدهٔ جایگزینی تمام شد: {0}</sys:String>
+    <sys:String x:Key="TranslatePreprocessingOutputLimit">نتیجهٔ جایگزینی از محدودیت طول بیشتر شد: {0}</sys:String>
+    <sys:String x:Key="TranslatePreprocessingBlocksFailed">پردازش {0} بلوک تصویر انجام نشد. محتوای اصلی آن‌ها حفظ شد.</sys:String>
+    <sys:String x:Key="Translate_TextPreprocessingNewRule">قاعدهٔ {0}</sys:String>
+    <sys:String x:Key="Translate_TextPreprocessingErrorPosition">موقعیت: {0}.</sys:String>
+    <sys:String x:Key="General_TextPreprocessingRuleName">نام قاعده</sys:String>
+    <sys:String x:Key="General_TextPreprocessingEditMultiline">ویرایش قاعدهٔ انتخاب‌شده (چندخطی)</sys:String>
+    <sys:String x:Key="General_TextPreprocessingTest">آزمایش قواعد</sys:String>
+    <sys:String x:Key="General_TextPreprocessingTestInput">متن نمونه را وارد کنید؛ برای دیدن نتیجه روی بخش برجسته مکث کنید</sys:String>
+    <sys:String x:Key="General_TextPreprocessingRunTest">اجرای آزمایش</sys:String>
+    <sys:String x:Key="General_TextPreprocessingTestSummary">{0} قاعده متن را تغییر داد.</sys:String>
+    <sys:String x:Key="General_TextPreprocessingDeleted">این محتوا حذف شده است</sys:String>
+    <sys:String x:Key="General_TextPreprocessingReplacementResult">متن ارسال‌شده</sys:String>
+    <sys:String x:Key="General_TextPreprocessingCopyRequest">کپی متن ارسال‌شده</sys:String>
+    <sys:String x:Key="General_TextPreprocessingStatusEnabled">فعال · {0} قاعده</sys:String>
+    <sys:String x:Key="General_TextPreprocessingStatusDisabled">غیرفعال</sys:String>
+    <sys:String x:Key="General_TextPreprocessingExportDetails">خروجی متن ارسال‌شده و زبان‌ها</sys:String>
+    <sys:String x:Key="General_TextPreprocessingRegexHint">پرانتزها، نویسه‌های گریز و گروه‌های ضبط را بررسی کنید.</sys:String>
+    <sys:String x:Key="General_TextPreprocessingRegexParenthesis">پرانتز بسته وجود ندارد.</sys:String>
+    <sys:String x:Key="General_TextPreprocessingRegexBracket">کروشهٔ بستهٔ مجموعهٔ نویسه‌ها وجود ندارد.</sys:String>
+    <sys:String x:Key="General_TextPreprocessingRegexEscape">دنبالهٔ گریز نامعتبر است.</sys:String>
+    <sys:String x:Key="General_TextPreprocessingUnchanged">بدون تغییر</sys:String>
+    <sys:String x:Key="General_TextPreprocessingRequestUnavailable">متن درخواست ثبت نشده است</sys:String>
+    <sys:String x:Key="General_TextPreprocessingSummary">فقط متن ارسالی تغییر می‌کند؛ متن اصلی حفظ می‌شود.</sys:String>
+    <sys:String x:Key="General_TextPreprocessingScopeTitle">دامنه کاربرد</sys:String>
+    <sys:String x:Key="ModelSelection_RefreshModels">تازه‌سازی فهرست مدل‌ها</sys:String>
+    <sys:String x:Key="ModelSelection_CancelRefreshModels">لغو دریافت فهرست مدل‌ها</sys:String>
+    <sys:String x:Key="ModelSelection_ModelsLoading">در حال دریافت مدل‌ها…</sys:String>
+    <sys:String x:Key="ModelSelection_ModelsLoaded">تعداد مدل‌های دریافت‌شده: {0}</sys:String>
+    <sys:String x:Key="ModelSelection_ModelsUnavailable">فهرست مدل‌ها در دسترس نیست. می‌توانید شناسهٔ مدل را دستی وارد کنید.</sys:String>
+    <sys:String x:Key="ModelSelection_ModelsInvalidResponse">فهرست مدل‌های دریافتی نامعتبر است.</sys:String>
+    <sys:String x:Key="ModelSelection_ModelsTimeout">زمان درخواست مدل‌ها به پایان رسید.</sys:String>
+    <sys:String x:Key="ModelSelection_ModelsRequestFailed">دریافت مدل‌ها ممکن نشد. نشانی و کلید را بررسی کنید.</sys:String>
+    <sys:String x:Key="ModelSelection_VisionUnknown">پشتیبانی از تصویر تأیید نشده</sys:String>
+    <sys:String x:Key="ModelSelection_OnlineModel">مدل آنلاین است. برای ذخیره در این دستگاه، آن را انتخاب کنید.</sys:String>
 </ResourceDictionary>
